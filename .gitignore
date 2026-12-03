@@ -1,0 +1,17 @@
+# Ignore operating system files
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# Ignore IDE / Editor folders
+.vscode/
+.idea/
+
+# Ignore sensitive database dumps or backup files
+*.sql
+*.tar.gz
+*.zip
+
+# Ignore local environment/override files (if any)
+.env
+local_config.php

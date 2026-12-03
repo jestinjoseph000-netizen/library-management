@@ -1,0 +1,248 @@
+:root {
+    --bg-color: #1a1a1a;
+    --card-bg: #2a2a2a;
+    --text-color: #e0e0e0;
+    --primary-color: #6a0dad; /* Purple */
+    --accent-color: #8a2be2; /* Blue-violet */
+    --border-radius: 15px;
+    --sidebar-width: 250px;
+    --sidebar-shrunk-width: 80px;
+}
+
+body {
+    /* Corrected font-family syntax */
+    font-family: Garamond, Georgia, 'Times New Roman', serif;
+    margin: 0;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: margin-left 0.3s;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    width: var(--sidebar-width);
+    background-color:transparent;
+    box-shadow: none;
+    padding: 20px 0;
+    transition: width 0.3s, background-color 0.3s;
+    position: fixed;
+    height: 100%;
+    z-index: 1000;
+}
+
+.sidebar.shrunk {
+    width: var(--sidebar-shrunk-width);
+}
+
+.sidebar h2 {
+    color: var(--accent-color);
+    text-align: center;
+    margin-bottom: 30px;
+    white-space: nowrap;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.sidebar.shrunk h2 {
+    font-size: 0;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 10px;
+}
+
+.sidebar ul li a {
+    display: flex;
+    align-items: center;
+    color: var(--text-color);
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: var(--border-radius);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background-color: var(--primary-color);
+    color: #ffffff;
+}
+
+.sidebar a i {
+    margin-right: 15px;
+    font-size: 20px;
+}
+
+.sidebar.shrunk a {
+    justify-content: center;
+    padding: 12px 0;
+}
+
+.sidebar.shrunk a span {
+    display: none;
+}
+
+/* --- MAIN CONTENT: Now includes the background image --- */
+.main-content {
+    flex-grow: 1;
+    margin-left: var(--sidebar-width);
+    padding: 20px;
+    transition: margin-left 0.3s;
+    /* Retained your chosen background color */
+    background-color: rgb(255, 255, 255);
+    min-height: 100vh;
+    
+    /* --- Added background image properties --- */
+    background-image: url('../img/library-image.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    position: relative;
+}
+
+/* Added semi-transparent overlay for readability on the background image */
+.main-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 26, 26, 0.7);
+    z-index: 1;
+}
+
+/* Make sure all content is on top of the background and overlay */
+.main-content > * {
+    position: relative;
+    z-index: 2;
+}
+
+body.shrunk .main-content {
+    margin-left: var(--sidebar-shrunk-width);
+}
+
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.dashboard-header h1 {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    /* Retained your chosen h1 color */
+    color: #f2f47c;
+}
+
+/* --- HAMBURGER ICON STYLE --- */
+.sidebar .hamburger {
+    display: block;
+    text-align: right;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-color);
+    padding: 10px;
+    margin-bottom: 20px;
+    transition: all 0.3s;
+}
+
+.sidebar.shrunk .hamburger {
+    text-align: center;
+}
+
+/* --- THE REST OF YOUR CSS --- */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    /* Corrected box-shadow syntax */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: var(--card-bg);
+    border-radius: var(--border-radius);
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ffffff;
+}
+
+th {
+    background-color: var(--primary-color);
+    /* Retained your chosen th color */
+    color: rgb(247, 242, 242); 
+}
+
+tr:hover {
+    background-color: #3a3a3a;
+}
+
+.form-container {
+    background-color: var(--card-bg);
+    padding: 20px;
+    border-radius: var(--border-radius);
+    max-width: 600px;
+    margin: 20px auto;
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #555;
+    background-color: #333;
+    color: var(--text-color);
+    border-radius: var(--border-radius);
+    box-sizing: border-box;
+}
+
+.btn {
+    padding: 10px 20px;
+    border: none;
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: var(--primary-color);
+    transition: background-color 0.3s;
+}
+
+.btn:hover {
+    background-color: var(--accent-color);
+}
